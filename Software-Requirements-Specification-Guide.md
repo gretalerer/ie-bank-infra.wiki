@@ -140,6 +140,22 @@ The data structure that holds the accounts as explained before, is a class objec
 * The primary objective of the testing methodology is to verify the software's resilience and dependability by covering every facet of the system, including user interfaces, APIs, and database capabilities, using both functional and unit testing approaches.
 Unit tests will be made to ensure proper individual functioning of parts, while functional tests will ensure the correct functioning of routes, APIs and connections. 
 * Apart from the tests initially conducted, two unit tests and two functional tests were added to the system to ensure further testing and delivery. 
+* Unit Testing:
+Account Balance Update Test:
+Objective: Verify the correct update of an account's balance after deposit and withdrawal operations.
+Procedure: Use predefined test cases where initial balance is 0.0, and deposits and withdrawals are made. Check if the balance is updated correctly.
+Account Status Change Test:
+Objective: Validate if the account status changes appropriately.
+Procedure: Use predefined test cases where the account status transitions from 'Active' to 'Inactive'. Check if the status is updated correctly.
+Responsible: Developers
+
+* Integration Testing:
+Get Single Account Test:
+Objective: Ensure the '/accounts/<account_id>' endpoint returns valid responses for a given account ID.
+Procedure: Use a Flask testing client to make a GET request to a specific account endpoint. Check if the response status code is 200.
+Update Account Test:
+Objective: Confirm the '/accounts/<account_id>' endpoint updates data correctly for a given account ID.
+Procedure: Use a Flask testing client to make a PUT request with updated data to a specific account endpoint. Check if the response status code is 200.
 
 ### 9.2 Documentation Plan:
 Documentation is aimed both for the user and the developer, in order to allow easy navigation through the system, as well as collaborative development. 
