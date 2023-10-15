@@ -39,9 +39,9 @@ As the project was part of an assignment for the Software Development and DevOps
 Describe the environments the proposed system requires; such as: test, development,
 production, etc. Modes could consist of recovery, standby, outage, debug, etc.
 The system is programmed with three environments in mind: 
-* Local: intended for local development and testing. 
-* Development: For 
-* User Acceptance Testing: 
+* Local: intended for local development and testing. Developers use this environment on their local machines to write, debug, and test code changes.
+* Development: Dedicated environment for collaborative software development and integration. Its a centralized repository where developers merge their code changes for integration testing.
+* User Acceptance Testing: Environment for user acceptance testing before the software is deployed to production. Provides a platform for end-users to validate and approve the software's functionality.
 
 ### 3.3 User Characteristics
 Describe those characteristics of the end users that have an effect on the specific
