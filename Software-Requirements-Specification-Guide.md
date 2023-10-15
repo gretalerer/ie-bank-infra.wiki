@@ -81,7 +81,73 @@ process.
 | INFRA - Implementing an automatic Azure deploy strategy | [Infra workflow](https://github.com/gretalerer/ie-bank-infra/blob/main/.github/workflows/ie-bank-infra.yml) |
 
 
-## 6.0 Interface Requirements
-• Specify major interfaces between system and users.
-• Specify descriptions of each interface, if any, between the application system and
-external hardware devices as well as interfaces to other application systems
+## 5.0 Interface Requirements
+* Specify major interfaces between system and users.
+* The main interface between the system and the users is the frontend application. The frontend works as the entry way into the system, in addition to it being the main way of doing data manipulations. It could be seen as the gateway of the system.
+* In order to interface with the cloud, the Azure portal is used. Although as the whole cloud infrastructure is automized, the user shouldn't be meddling with the portal. 
+* The backend is the interface between the system and the hardware devices.
+
+## 6.0 Data Management
+### Primary data sources: 
+The primary data source for the system comes from user inputs in the shape of bank accounts. The data is stored in a PostgreSQL database. 
+### Data representation: 
+Each account (data unit) is managed as a object with methods: name, country, account_number, currency, balance, and status. At the moment, the only modifiable value is "Name", with an intention of making all others editable. 
+ata Retention, Archival, and Warehousing:
+### Data Retention: The system retains account data for active accounts as long as they remain in use. Inactive or closed accounts might be retained for a specified period for auditing and record-keeping purposes, as per legal and regulatory requirements.
+
+## 7.0 Non-Functional / Operational Requirements
+Describe the non-functional requirements; do not state how these requirements will be
+satisfied.
+###7.1 Security, Availability, Reliability, Recoverability and Business Continuity
+Describe the attributes of each of the topics listed
+* Security: There will be a logging in system to ensure access only to the right users. The security systems will probably have two-factor authentication, or any other state of the art user authentication. 
+* Availability and Reliability: Azure's SLA agreements ensure proper functioning of the app. The system should be available 24/7 with scheduled downtime programmed and noticed to users. 
+* Recoverability: The database will be copied into another database to ensure that the data is recoverable. In addition, periodical ETL operations will be done and data will be copied into a data warehouse. 
+* Business Continuity: From a business perspective, the business team ensures that in the case of failure, the users data is protected, the funds are still reachable and can be returned to the user, and in the case of system collapse, system resumption as soon as possible.
+### 7.2 Maintenance and Support
+* The main concern of the Bank System from a business perspective is the fact that the system is dealing with people's money. Thus, there will be a strong customer service implementation in order to ensure communication with the user. 
+* In addition, the software will always be under inspection with tools such as Azure App Insights to ensure that faults are treated before its too late.
+
+###7.3 Performance, Capacity and Scalability
+* System aims to be able to process all its demands at a given time. Therefore it is deployed taking into account Online Transaction Processing (OLTP) standards to meet high availability and low latency requirements. The database implemented fits this framework as it is not thought for calculations but for easy access and retrieval.  
+* Taking into account this is a bank within a high-income university with around 8000 students, the bank estimates around 3000 simultaneous users per unit time. This would mean around 2000 transactions per unit time. 
+* Bank system is expected to grow at a rate of 40% per year, slowly penetrating the whole IE market.
+
+### 7.4 Technical Reviews, Audits, and Walk-Through
+Describe the schedule for review meetings, the description of the reviews, and the
+pass/fail criteria.
+* Schedule for Review Meetings: The system will undergo regular review meetings conducted quarterly, focusing on different aspects of the system's performance, security, and reliability.
+* Performance Review: This review assesses the system's response time, processing capacity, and efficiency, ensuring it meets the demands of concurrent users and transactions. In addition it will review reliability, accessibility and the need for scaling. 
+* Security Audit: Security protocols, including user authentication, data encryption, and access control mechanisms, will be audited to identify vulnerabilities or potential risks. Regular testing to ensure the system can't be penetrated will also be ensured.
+
+## 8.0 Software Modeling
+### 8.1 Use Case and Sequential model
+Use case: creating an account: 
+1. When a person declares their intention to open a new bank account, the procedure starts.
+2. The user is prompted by the system to submit their data: name, country, and currency. User inputs its data.
+3. The system creates a new bank account, assigns a distinct account number and initializes it. 
+4. The system displays the allocated account number to the user and informs them that their account creation was successful.
+
+Alternate flows: 
+5. If the data was wrongly inputted, the user decided to modify the data. 
+Postconditions: The user can now obtain data and perform functions according to his registered access level.
+
+### 8.2: Class model: 
+The data structure that holds the accounts as explained before, is a class object. 
+
+## 9.0 Software Quality Assurance: 
+### 9.1 Testing plan:
+* The primary objective of the testing methodology is to verify the software's resilience and dependability by covering every facet of the system, including user interfaces, APIs, and database capabilities, using both functional and unit testing approaches.
+Unit tests will be made to ensure proper individual functioning of parts, while functional tests will ensure the correct functioning of routes, APIs and connections. 
+* Apart from the tests initially conducted, two unit tests and two functional tests were added to the system to ensure further testing and delivery. 
+
+### 9.2 Documentation Plan:
+Documentation is aimed both for the user and the developer, in order to allow easy navigation through the system, as well as collaborative development. 
+* User Manual: Detailed guide for end-users, explaining how to navigate the application, perform common tasks, and troubleshoot issues.
+* Administrator's Guide: Comprehensive documentation for system administrators, covering installation procedures, configuration options, and maintenance tasks.
+* Developer's Guide: Technical documentation aimed at developers, providing insights into the application architecture, APIs, and codebase organization.
+
+## 10 Delivery, Installation and Acceptance: 
+* Installation: The software is not installed but accessed through the FE page, which is an Azure app. Developers can install the software to continue developing by following the ReadME file located in GitHub. 
+* Usability: The user interface is designed following UX best practices, ensuring intuitive navigation and user-friendly interactions.
+* Acceptance: The software will be considered accepted when it successfully passes predefined test scenarios, demonstrating adherence to functional requirements and user expectations. Stakeholders and end-users will provide feedback during a user acceptance testing (UAT) phase, after which any necessary adjustments will be made before final deployment.
