@@ -55,7 +55,7 @@ requirements of the software. Some items to consider include:
 * Maintenance Mode: Temporarily limits customer possibility to access, edit or add accounts, displaying a maintenance message. Regardless, the backend operations continue, ensuring system updates and data integrity.
 * Disaster Recovery: The system quickly switches to backup servers or cloud instances in the event of server failures or outages. 
 
-###3.5 Standards, Procedures, and Processes Used in this Project:
+### 3.5 Standards, Procedures, and Processes Used in this Project:
 * Documentation Procedures: Each repo contains a ReadME file, with the instructions to run the software locally for further development. In addition, this Wiki page provides a full detail of the process. 
 * Software coding standards: The project implements best practices in software development. The coding style style commits to making the code as readable as possible, by respecting naming conventions, code structure, and documentation within the source code. The objective of maintaining a good coding standard is to allow for development collaboration. 
 * Branching strategy: The code encompasses a branching thesis where the UAT environment is the only environment deployed from the main branch, while other branches deploy the development environment. The workflows ensure that development is only deployed it pushes are made from alternative branches. This guarantees that users don't have access to any unfinished features. 
@@ -142,19 +142,30 @@ Unit tests will be made to ensure proper individual functioning of parts, while 
 * Apart from the tests initially conducted, two unit tests and two functional tests were added to the system to ensure further testing and delivery. 
 * Unit Testing:
 Account Balance Update Test:
+
 Objective: Verify the correct update of an account's balance after deposit and withdrawal operations.
+
 Procedure: Use predefined test cases where initial balance is 0.0, and deposits and withdrawals are made. Check if the balance is updated correctly.
+
 Account Status Change Test:
+
 Objective: Validate if the account status changes appropriately.
+
 Procedure: Use predefined test cases where the account status transitions from 'Active' to 'Inactive'. Check if the status is updated correctly.
+
 Responsible: Developers
 
 * Integration Testing:
 Get Single Account Test:
+
 Objective: Ensure the '/accounts/<account_id>' endpoint returns valid responses for a given account ID.
+
 Procedure: Use a Flask testing client to make a GET request to a specific account endpoint. Check if the response status code is 200.
+
 Update Account Test:
+
 Objective: Confirm the '/accounts/<account_id>' endpoint updates data correctly for a given account ID.
+
 Procedure: Use a Flask testing client to make a PUT request with updated data to a specific account endpoint. Check if the response status code is 200.
 
 ### 9.2 Documentation Plan:
