@@ -143,14 +143,17 @@ Unit tests will be made to ensure proper individual functioning of parts, while 
 * Unit Testing:
 > Account Balance Update Test:
 Objective: Verify the correct update of an account's balance after deposit operation. 
-Procedure: Using a predefined test case where the initial balance is the predefined balance (0.0). Check if the balance is updated correctly. 
+Procedure: Using a predefined test case where the initial balance is the predefined balance (0.0). Check if the balance is updated correctly.
+ 
 > Account Status Change Test:
 Objective: Validate if the account status changes appropriately.
 Procedure: Use predefined test cases where the account status transitions from 'Active' to 'Inactive'. Check if the status is updated correctly.
+
 * Integration Testing:
 > Get Single Account Test:
 Objective: Ensure the '/accounts/<account_id>' endpoint returns valid responses for a given account ID.
 Procedure: Use a Flask testing client to make a GET request to a specific account endpoint. Check if the response status code is 200.
+
 > Update Account Test:
 Objective: Confirm the '/accounts/<account_id>' endpoint updates data correctly for a given account ID.
 Procedure: Use a Flask testing client to make a PUT request with updated data to a specific account endpoint. Check if the response status code is 200.
