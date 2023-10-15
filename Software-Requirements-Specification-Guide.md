@@ -98,7 +98,7 @@ ata Retention, Archival, and Warehousing:
 ## 7.0 Non-Functional / Operational Requirements
 Describe the non-functional requirements; do not state how these requirements will be
 satisfied.
-###7.1 Security, Availability, Reliability, Recoverability and Business Continuity
+### 7.1 Security, Availability, Reliability, Recoverability and Business Continuity
 Describe the attributes of each of the topics listed
 * Security: There will be a logging in system to ensure access only to the right users. The security systems will probably have two-factor authentication, or any other state of the art user authentication. 
 * Availability and Reliability: Azure's SLA agreements ensure proper functioning of the app. The system should be available 24/7 with scheduled downtime programmed and noticed to users. 
@@ -108,7 +108,7 @@ Describe the attributes of each of the topics listed
 * The main concern of the Bank System from a business perspective is the fact that the system is dealing with people's money. Thus, there will be a strong customer service implementation in order to ensure communication with the user. 
 * In addition, the software will always be under inspection with tools such as Azure App Insights to ensure that faults are treated before its too late.
 
-###7.3 Performance, Capacity and Scalability
+### 7.3 Performance, Capacity and Scalability
 * System aims to be able to process all its demands at a given time. Therefore it is deployed taking into account Online Transaction Processing (OLTP) standards to meet high availability and low latency requirements. The database implemented fits this framework as it is not thought for calculations but for easy access and retrieval.  
 * Taking into account this is a bank within a high-income university with around 8000 students, the bank estimates around 3000 simultaneous users per unit time. This would mean around 2000 transactions per unit time. 
 * Bank system is expected to grow at a rate of 40% per year, slowly penetrating the whole IE market.
