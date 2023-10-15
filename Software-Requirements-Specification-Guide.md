@@ -77,7 +77,7 @@ process.
 | FE - Creating homepage | [Homepage](https://github.com/gretalerer/ie-bank-fe/blob/main/src/components/homepage.vue) |
 | FE - User input country |[User input country](https://github.com/gretalerer/ie-bank-fe/blob/main/src/components/AppAccounts.vue) | 
 | BE - API modification to allow country |[Country API](https://github.com/gretalerer/ie-bank-be/blob/main/iebank_api/routes.py)|
-| BE - Increase testing (done both for functional and unit tests) | https://github.com/gretalerer/ie-bank-be/tree/main/tests |
+| BE - Increase testing (done both for functional and unit tests) | [Tests folder] https://github.com/gretalerer/ie-bank-be/tree/main/tests |
 | INFRA - Implementing an automatic Azure deploy strategy | [Infra workflow](https://github.com/gretalerer/ie-bank-infra/blob/main/.github/workflows/ie-bank-infra.yml) |
 
 
